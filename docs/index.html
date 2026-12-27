@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101513"><title>Chronicle — виртуальный стол</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -35,7 +35,7 @@
       <div class="chat-heading"><h2>Хроника <span id="messageCount"></span></h2><button id="exportChat" class="text-btn">Экспорт</button></div>
       <div id="chatLog" class="chat-log" aria-live="polite" role="log"></div>
       <div id="pendingUpdates" class="pending-updates" hidden></div>
-      <form id="chatForm" class="composer"><div class="mode-row"><div id="modelStatus" class="model-status"><i></i> Мастер не подключен</div><div class="segmented"><button type="button" class="active" data-mode="play">В игре</button><button type="button" data-mode="rules">Вопрос мастеру</button><button type="button" data-mode="plan">Планирование</button></div></div><label class="sr-only" for="chatInput">Твое действие</label><textarea id="chatInput" placeholder="Что ты делаешь или говоришь?" rows="2"></textarea><div class="composer-footer"><button type="button" id="diceOpen" class="dice-launch"><span>⬡</span> Кубики</button><div class="quick-dice" aria-label="Быстрые броски"><button type="button" data-die="4">d4</button><button type="button" data-die="6">d6</button><button type="button" data-die="8">d8</button><button type="button" data-die="12">d12</button><button type="button" data-die="20">d20</button></div><button id="sendBtn" type="submit" class="primary">Отправить <span>↑</span></button></div></form>
+      <form id="chatForm" class="composer"><div class="mode-row"><button type="button" id="modelStatus" onclick="document.getElementById('settingsOpen').click()" class="model-status"><i></i> Мастер не подключен</button><div class="segmented"><button type="button" class="active" data-mode="play">В игре</button><button type="button" data-mode="rules">Вопрос мастеру</button><button type="button" data-mode="plan">Планирование</button></div></div><label class="sr-only" for="chatInput">Твое действие</label><textarea id="chatInput" placeholder="Что ты делаешь или говоришь?" rows="2"></textarea><div class="composer-footer"><button type="button" id="diceOpen" class="dice-launch"><span>⬡</span> Кубики</button><div class="quick-dice" aria-label="Быстрые броски"><button type="button" data-die="4">d4</button><button type="button" data-die="6">d6</button><button type="button" data-die="8">d8</button><button type="button" data-die="12">d12</button><button type="button" data-die="20">d20</button></div><button id="sendBtn" type="submit" class="primary">Отправить <span>↑</span></button></div></form>
     </section>
     <aside class="records panel" id="recordsPanel"><div class="panel-head"><h2>Хроника мира</h2><button class="icon-btn" id="addNote" title="Добавить запись" aria-label="Добавить запись">＋</button></div>
       <nav class="record-tabs" aria-label="Хроника мира"><button data-tab="journal" class="active">Журнал</button><button data-tab="quests">Квесты</button><button data-tab="npcs">NPC</button><button data-tab="map">Карта</button><button data-tab="library">Книги</button></nav>
@@ -46,5 +46,5 @@
   <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div id="modalBody"></div></dialog>
   <dialog id="diceDialog" class="dice-dialog"><div class="dialog-head"><div><span class="eyebrow">ИГРОВЫЕ КУБИКИ</span><h2>Бросок судьбы</h2></div><button id="diceClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div class="dice-stage"><canvas id="diceCanvas" width="640" height="300" aria-label="Анимированный кубик"></canvas><div id="rollDisplay" class="roll-display" aria-live="polite">—</div><div id="rollBreakdown" class="roll-breakdown">Выбери кубик и брось его</div></div><div class="dice-select" id="diceSelect"></div><div class="dice-options"><label>Количество<input type="number" id="diceCount" min="1" max="20" value="1"></label><label>Модификатор<input type="number" id="diceBonus" min="-100" max="100" value="0"></label><label>Режим<select id="diceMode"><option value="normal">Обычный</option><option value="adv">Преимущество</option><option value="dis">Помеха</option></select></label></div><button id="rollBtn" class="primary wide">Бросить кубики</button><div class="roll-history" id="rollHistory"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
-  <input id="fileInput" type="file" hidden><script type="module" src="./app.mjs?v=2"></script>
+  <input id="fileInput" type="file" hidden><script type="module" src="./app.mjs?v=3"></script>
 </body></html>
