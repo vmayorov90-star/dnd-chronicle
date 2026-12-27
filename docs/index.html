@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513"><title>Chronicle — виртуальный стол</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Chronicle"><span class="brand-mark">✧</span><span>CHRONICLE<small>ТВОЙ ИГРОВОЙ МИР</small></span></a>
+    <div class="campaign-heading"><span class="eyebrow">КАМПАНИЯ</span><button id="campaignTitle" class="title-button">Сумеречный тракт ▾</button><span id="demoTag" class="tag">ДЕМО</span></div>
+    <div class="top-actions"><span class="save-status" id="saveStatus"><i></i> Сохранено локально</span><button class="subtle" id="saveOpen">▣ Сохранения</button><button class="subtle" id="settingsOpen" aria-label="Настройки">⚙ <span>Настройки</span></button></div>
+  </header>
+  <nav class="mobile-nav" aria-label="Разделы"><button data-mobile="character">Персонаж</button><button data-mobile="play" class="active">Игра</button><button data-mobile="records">Журнал</button></nav>
+  <main class="workspace" id="workspace" data-mobile="play">
+    <aside class="character panel" id="characterPanel">
+      <div class="panel-head"><h2>Персонаж</h2><button class="icon-btn" id="editCharacter" aria-label="Редактировать персонажа" title="Редактировать">✎</button></div>
+      <div class="character-profile"><div class="portrait" id="portrait"><span>♜</span></div><div><h1 id="charName">Эйден</h1><p id="charSubtitle">Полуэльф · Следопыт 1</p><div class="small-pill" id="charEdition">5e · редакция 2024</div></div></div>
+      <div class="health"><div class="health-head"><span>Здоровье</span><strong id="hpNumbers"></strong></div><div class="hp-track"><div id="hpFill"></div></div><div class="health-actions"><button id="hpMinus" aria-label="Уменьшить здоровье">−</button><button id="hpPlus" aria-label="Увеличить здоровье">+</button><button id="hpCustom">Изменить</button><span id="temporaryHP"></span></div></div>
+      <div class="quick-stats"><div><span>КД</span><strong id="acValue">14</strong></div><div><span>СКОРОСТЬ</span><strong id="speedValue">30</strong><small> фут.</small></div><div><span>БОНУС</span><strong id="profValue">+2</strong></div></div>
+      <div class="section-label">Характеристики <span class="muted">нажми для d20</span></div><div id="abilityGrid" class="ability-grid"></div>
+      <div class="section-label">Ресурсы <button class="text-btn" id="addResource">+ Добавить</button></div><div id="resources" class="resources"></div>
+      <div class="section-label">Состояния <button class="text-btn" id="addCondition">+</button></div><div id="conditions" class="conditions"></div>
+      <div class="wallet"><span class="coin">◆</span><div><small>НАЛИЧНЫЕ</small><strong id="goldValue">15 зм</strong></div><button id="coinsOpen" class="icon-btn" aria-label="Операция с золотом">↔</button></div>
+      <div class="left-menu"><button data-left="inventory">▤ <span>Инвентарь</span><small id="itemCount"></small><b>›</b></button><button data-left="sheet">♧ <span>Полный лист</span><b>›</b></button><button data-left="economy">◈ <span>Имущество и финансы</span><b>›</b></button><button data-left="history">↺ <span>История изменений</span><b>›</b></button></div>
+    </aside>
+    <section class="game panel" id="gamePanel">
+      <div class="scene-header"><div><div class="scene-kicker"><span class="live-dot"></span> ТЕКУЩАЯ СЦЕНА</div><h2 id="sceneTitle"></h2><p id="sceneMeta"></p></div><div class="scene-buttons"><button id="sceneEdit" class="icon-btn" title="Редактировать сцену" aria-label="Редактировать сцену">✎</button><button id="boardToggle" class="icon-btn" title="Свернуть поле" aria-label="Свернуть поле">▾</button></div></div>
+      <section id="boardArea" class="board-area">
+        <div class="board-toolbar"><div class="board-label"><span class="board-dot"></span><span>ПОЛЕ СЦЕНЫ</span><small>5 фут. / клетка</small></div><div class="board-actions"><button id="addToken" title="Добавить фигурку">＋ Фигура</button><button id="combatToggle">⚔ Начать бой</button></div></div>
+        <div class="board" id="battleBoard" aria-label="Тактическое поле"><canvas id="terrain" width="720" height="600"></canvas><div id="cells" class="cells"></div><div class="map-coordinates">СЕВЕР ↑</div></div>
+        <div class="board-footer"><span id="boardHint">Выбери фигурку, затем клетку для перемещения.</span><button id="tokenEdit" disabled class="text-btn">Изменить фигуру</button></div>
+        <div id="combatBar" class="combat-bar" hidden></div>
+      </section>
+      <div class="chat-heading"><h2>Хроника <span id="messageCount"></span></h2><button id="exportChat" class="text-btn">Экспорт</button></div>
+      <div id="chatLog" class="chat-log" aria-live="polite" role="log"></div>
+      <div id="pendingUpdates" class="pending-updates" hidden></div>
+      <form id="chatForm" class="composer"><div class="mode-row"><div id="modelStatus" class="model-status"><i></i> Мастер не подключен</div><div class="segmented"><button type="button" class="active" data-mode="play">В игре</button><button type="button" data-mode="rules">Вопрос мастеру</button><button type="button" data-mode="plan">Планирование</button></div></div><label class="sr-only" for="chatInput">Твое действие</label><textarea id="chatInput" placeholder="Что ты делаешь или говоришь?" rows="2"></textarea><div class="composer-footer"><button type="button" id="diceOpen" class="dice-launch"><span>⬡</span> Кубики</button><div class="quick-dice" aria-label="Быстрые броски"><button type="button" data-die="4">d4</button><button type="button" data-die="6">d6</button><button type="button" data-die="8">d8</button><button type="button" data-die="12">d12</button><button type="button" data-die="20">d20</button></div><button id="sendBtn" type="submit" class="primary">Отправить <span>↑</span></button></div></form>
+    </section>
+    <aside class="records panel" id="recordsPanel"><div class="panel-head"><h2>Хроника мира</h2><button class="icon-btn" id="addNote" title="Добавить запись" aria-label="Добавить запись">＋</button></div>
+      <nav class="record-tabs" aria-label="Хроника мира"><button data-tab="journal" class="active">Журнал</button><button data-tab="quests">Квесты</button><button data-tab="npcs">NPC</button><button data-tab="map">Карта</button><button data-tab="library">Книги</button></nav>
+      <div id="recordContent" class="record-content"></div>
+      <footer class="record-footer"><button id="canonOpen">◉ Память кампании</button><button id="importOpen">↥ Импорт / экспорт</button></footer>
+    </aside>
+  </main>
+  <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div id="modalBody"></div></dialog>
+  <dialog id="diceDialog" class="dice-dialog"><div class="dialog-head"><div><span class="eyebrow">ИГРОВЫЕ КУБИКИ</span><h2>Бросок судьбы</h2></div><button id="diceClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div class="dice-stage"><canvas id="diceCanvas" width="640" height="300" aria-label="Анимированный кубик"></canvas><div id="rollDisplay" class="roll-display" aria-live="polite">—</div><div id="rollBreakdown" class="roll-breakdown">Выбери кубик и брось его</div></div><div class="dice-select" id="diceSelect"></div><div class="dice-options"><label>Количество<input type="number" id="diceCount" min="1" max="20" value="1"></label><label>Модификатор<input type="number" id="diceBonus" min="-100" max="100" value="0"></label><label>Режим<select id="diceMode"><option value="normal">Обычный</option><option value="adv">Преимущество</option><option value="dis">Помеха</option></select></label></div><button id="rollBtn" class="primary wide">Бросить кубики</button><div class="roll-history" id="rollHistory"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="fileInput" type="file" hidden><script type="module" src="./app.mjs"></script>
+</body></html>
