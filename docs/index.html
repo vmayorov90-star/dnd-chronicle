@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101513"><title>Chronicle — виртуальный стол</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -46,5 +46,5 @@
   <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div id="modalBody"></div></dialog>
   <dialog id="diceDialog" class="dice-dialog"><div class="dialog-head"><div><span class="eyebrow">ИГРОВЫЕ КУБИКИ</span><h2>Бросок судьбы</h2></div><button id="diceClose" class="icon-btn" aria-label="Закрыть">✕</button></div><div class="dice-stage"><canvas id="diceCanvas" width="640" height="300" aria-label="Анимированный кубик"></canvas><div id="rollDisplay" class="roll-display" aria-live="polite">—</div><div id="rollBreakdown" class="roll-breakdown">Выбери кубик и брось его</div></div><div class="dice-select" id="diceSelect"></div><div class="dice-options"><label>Количество<input type="number" id="diceCount" min="1" max="20" value="1"></label><label>Модификатор<input type="number" id="diceBonus" min="-100" max="100" value="0"></label><label>Режим<select id="diceMode"><option value="normal">Обычный</option><option value="adv">Преимущество</option><option value="dis">Помеха</option></select></label></div><button id="rollBtn" class="primary wide">Бросить кубики</button><div class="roll-history" id="rollHistory"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
-  <input id="fileInput" type="file" hidden><script type="module" src="./app.mjs"></script>
+  <input id="fileInput" type="file" hidden><script type="module" src="./app.mjs?v=2"></script>
 </body></html>
